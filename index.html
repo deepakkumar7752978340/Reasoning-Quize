@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC Reasoning Quiz (Hindi)</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: black;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00ffcc;
+        }
+
+        .timer {
+            text-align: center;
+            color: yellow;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .options div {
+            background: #2a2a2a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .options div:hover {
+            background: #444;
+        }
+
+        .selected {
+            background: #007bff !important;
+        }
+
+        .correct {
+            background: green !important;
+        }
+
+        .wrong {
+            background: red !important;
+        }
+
+        .answer-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        #submitBtn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            background: orange;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .result {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>SSC Reasoning Quiz (Hard - Hindi)</h1>
+        <div class="timer" id="timer">Time: 30:00</div>
+
+        <div id="quiz"></div>
+
+        <button id="submitBtn">Result देखें</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+
+        const questions = [
+            { q: "1. A, B का भाई है। C, B की माँ है। A का C से क्या संबंध है?", options: ["पुत्र", "भाई", "पिता", "चाचा"], answer: 0 },
+            { q: "2. 2, 6, 12, 20, ? अगला अंक क्या होगा?", options: ["30", "28", "32", "26"], answer: 0 },
+            { q: "3. यदि SOUTH = 12345 और NORTH = 67890 है, तो HOT क्या होगा?", options: ["845", "854", "458", "548"], answer: 0 },
+            { q: "4. एक घड़ी में 3:15 पर कोण कितना बनेगा?", options: ["7.5°", "0°", "15°", "30°"], answer: 0 },
+            { q: "5. यदि CAT = DBU है, तो DOG = ?", options: ["EPH", "EPI", "FPH", "EOG"], answer: 0 },
+
+            { q: "6. इनमें से विषम कौन है: 2, 3, 5, 9, 11", options: ["9", "2", "5", "11"], answer: 0 },
+            { q: "7. 3:45 का दर्पण प्रतिबिंब क्या होगा?", options: ["8:15", "8:45", "7:15", "7:45"], answer: 0 },
+            { q: "8. श्रृंखला: A, C, F, J, O, ?", options: ["U", "T", "V", "W"], answer: 0 },
+            { q: "9. पूर्व → उत्तर → पश्चिम → ?", options: ["दक्षिण", "पूर्व", "उत्तर", "पश्चिम"], answer: 0 },
+            { q: "10. 5 आदमी 5 दिन में काम करते हैं, 10 आदमी कितने दिन में करेंगे?", options: ["2.5", "5", "10", "7"], answer: 0 },
+
+            { q: "11. माँ के भाई को क्या कहते हैं?", options: ["मामा", "चाचा", "भाई", "दादा"], answer: 0 },
+            { q: "12. PEN = 35 है, BOX = ?", options: ["42", "40", "45", "38"], answer: 0 },
+            { q: "13. पुस्तक : ज्ञान :: भोजन : ?", options: ["ऊर्जा", "पैसा", "काम", "दवा"], answer: 0 },
+            { q: "14. 1, 4, 9, 16, ?", options: ["25", "20", "30", "36"], answer: 0 },
+            { q: "15. वर्ग, वृत्त, त्रिभुज, घन – इनमें विषम कौन है?", options: ["घन", "वृत्त", "वर्ग", "त्रिभुज"], answer: 0 },
+
+            { q: "16. 10, 20, 40, 80, ?", options: ["160", "150", "140", "170"], answer: 0 },
+            { q: "17. A=1, Z=26 के अनुसार DOG = ?", options: ["26", "40", "45", "30"], answer: 0 },
+            { q: "18. सभी बिल्लियाँ जानवर हैं... क्या वे जीवित हैं?", options: ["हाँ", "नहीं", "शायद", "पता नहीं"], answer: 0 },
+            { q: "19. Z, X, U, Q, ?", options: ["L", "M", "N", "O"], answer: 0 },
+            { q: "20. 6:00 पर कोण कितना होगा?", options: ["180°", "90°", "0°", "45°"], answer: 0 },
+
+            { q: "21. 1=3, 2=6, 3=9 तो 4=?", options: ["12", "10", "8", "14"], answer: 0 },
+            { q: "22. 3, 9, 27, ?", options: ["81", "72", "90", "100"], answer: 0 },
+            { q: "23. सेब, आम, केला, गाजर – विषम?", options: ["गाजर", "सेब", "आम", "केला"], answer: 0 },
+            { q: "24. ABC → DEF, XYZ → ?", options: ["ABC", "YZA", "BCD", "DEF"], answer: 0 },
+            { q: "25. पिता के पिता को क्या कहते हैं?", options: ["दादा", "चाचा", "मामा", "भाई"], answer: 0 },
+
+            { q: "26. 100, 50, 25, ?", options: ["12.5", "10", "15", "20"], answer: 0 },
+            { q: "27. सभी गुलाब फूल हैं...", options: ["सही", "गलत", "शायद", "पता नहीं"], answer: 0 },
+            { q: "28. NE → SE → ?", options: ["SW", "NW", "N", "E"], answer: 0 },
+            { q: "29. आँख : दृष्टि :: कान : ?", options: ["सुनना", "देखना", "बोलना", "छूना"], answer: 0 },
+            { q: "30. 2, 8, 18, 32, ?", options: ["50", "48", "52", "46"], answer: 0 },
+
+            { q: "31. 121, 144, 169, 180 – विषम?", options: ["180", "121", "144", "169"], answer: 0 },
+            { q: "32. HELLO → IFMMP, WORLD → ?", options: ["XPSME", "VORLD", "WORLD", "ABC"], answer: 0 },
+            { q: "33. पिता की बहन को क्या कहते हैं?", options: ["बुआ", "मामी", "चाची", "दादी"], answer: 0 },
+            { q: "34. 5, 10, 20, 40, ?", options: ["80", "70", "90", "100"], answer: 0 },
+            { q: "35. 12:30 पर कोण?", options: ["165°", "180°", "150°", "120°"], answer: 0 },
+
+            { q: "36. 1, 8, 27, 64, ?", options: ["125", "100", "150", "200"], answer: 0 },
+            { q: "37. कुत्ता, बिल्ली, शेर, गुलाब – विषम?", options: ["गुलाब", "कुत्ता", "बिल्ली", "शेर"], answer: 0 },
+            { q: "38. जल : पीना :: आग : ?", options: ["जलना", "ठंडा", "गर्मी", "धुआँ"], answer: 0 },
+            { q: "39. 11, 22, 33, ?", options: ["44", "55", "66", "77"], answer: 0 },
+            { q: "40. NE का विपरीत?", options: ["SW", "SE", "NW", "E"], answer: 0 },
+
+            { q: "41. SMART = TNBSU, FAST = ?", options: ["GBTU", "HBTU", "ABCD", "XYZ"], answer: 0 },
+            { q: "42. 2^5 = ?", options: ["32", "16", "64", "24"], answer: 0 },
+            { q: "43. 7, 11, 13, 15 – विषम?", options: ["15", "7", "11", "13"], answer: 0 },
+            { q: "44. 0, 1, 1, 2, 3, ?", options: ["5", "4", "6", "7"], answer: 0 },
+            { q: "45. हाथ : दस्ताना :: पैर : ?", options: ["जूता", "टोपी", "कपड़ा", "बेल्ट"], answer: 0 },
+
+            { q: "46. कुछ लड़के लंबे हैं...", options: ["सही", "गलत", "शायद", "नहीं"], answer: 0 },
+            { q: "47. 9, 18, 27, ?", options: ["36", "45", "54", "63"], answer: 0 },
+            { q: "48. पेन, पेंसिल, रबर, टेबल – विषम?", options: ["टेबल", "पेन", "पेंसिल", "रबर"], answer: 0 },
+            { q: "49. 1, 3, 6, 10, ?", options: ["15", "20", "25", "30"], answer: 0 },
+            { q: "50. 10×10÷10 = ?", options: ["10", "100", "1", "0"], answer: 0 }
+        ];
+
+        let userAnswers = new Array(questions.length).fill(null);
+        const quiz = document.getElementById("quiz");
+
+        questions.forEach((item, index) => {
+            let div = document.createElement("div");
+            div.classList.add("question");
+
+            let q = document.createElement("p");
+            q.innerText = item.q;
+            div.appendChild(q);
+
+            let optDiv = document.createElement("div");
+            optDiv.classList.add("options");
+
+            let answerText = document.createElement("div");
+            answerText.classList.add("answer-text");
+
+            item.options.forEach((opt, i) => {
+                let option = document.createElement("div");
+                option.innerText = opt;
+
+                option.onclick = () => {
+                    userAnswers[index] = i;
+                    [...optDiv.children].forEach(el => el.classList.remove("selected"));
+                    option.classList.add("selected");
+                };
+
+                optDiv.appendChild(option);
+            });
+
+            div.appendChild(optDiv);
+            div.appendChild(answerText);
+            quiz.appendChild(div);
+        });
+
+        document.getElementById("submitBtn").onclick = () => {
+            let score = 0;
+
+            document.querySelectorAll(".question").forEach((qDiv, index) => {
+                const options = qDiv.querySelectorAll(".options div");
+                const answerText = qDiv.querySelector(".answer-text");
+
+                options.forEach((opt, i) => {
+                    if (i === questions[index].answer) opt.classList.add("correct");
+                    if (userAnswers[index] === i && i !== questions[index].answer) opt.classList.add("wrong");
+                });
+
+                if (userAnswers[index] === questions[index].answer) score++;
+            });
+
+            document.getElementById("result").innerText =
+                "आपका स्कोर: " + score + " / " + questions.length;
+        };
+
+        let time = 1800;
+        setInterval(() => {
+            let m = Math.floor(time / 60);
+            let s = time % 60;
+
+            document.getElementById("timer").innerText =
+                "Time: " + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+
+            if (time > 0) time--;
+        }, 1000);
+
+        document.getElementById("submitBtn").onclick = () => {
+            let score = 0;
+            let notAttempted = 0;
+
+            document.querySelectorAll(".question").forEach((qDiv, index) => {
+                const options = qDiv.querySelectorAll(".options div");
+                const answerText = qDiv.querySelector(".answer-text");
+
+                options.forEach((opt, i) => {
+                    if (i === questions[index].answer) opt.classList.add("correct");
+
+                    if (userAnswers[index] === i && i !== questions[index].answer) {
+                        opt.classList.add("wrong");
+                    }
+                });
+
+                let selected, correct;
+
+                if (userAnswers[index] === null) {
+                    selected = "❌ Not Attempted";
+                    notAttempted++;
+                } else {
+                    selected = questions[index].options[userAnswers[index]];
+                }
+
+                correct = questions[index].options[questions[index].answer];
+
+                answerText.innerHTML =
+                    "👉 आपका उत्तर: " + selected + "<br>✅ सही उत्तर: " + correct;
+
+                if (userAnswers[index] === questions[index].answer) {
+                    score++;
+                }
+            });
+
+            document.getElementById("result").innerHTML =
+                "🎯 आपका स्कोर: " + score + " / " + questions.length +
+                "<br>❌ Not Attempted: " + notAttempted;
+        };
+
+    </script>
+
+</body>
+
+</html>
